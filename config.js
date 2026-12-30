@@ -11,7 +11,7 @@ module.exports = {
       banner: '', // Police Department: top banner URL
       bottomBanner: '', // Police Department: banner above the buttons
       guildId: '1582330956646322288',
-      verifiedRoleId: 'VERIFIED_ROLE_IN_DEPT_SERVER',
+      verifiedRoleId: '1582330956646322292',
       verifyLink: 'https://docksys.xyz',
       ranks: {
         Member: { main: '1566066035159859302', dept: '1582330956994318546' },
