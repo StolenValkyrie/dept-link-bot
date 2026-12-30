@@ -5,6 +5,19 @@ const { departments, prefix } = require('./config');
 const { card } = require('./ui');
 const { isId, isReady, dockKey, getRobloxId, findMember, syncMember } = require('./sync');
 
+// ===== EDIT YOUR PANEL TEXT HERE =====
+// {name} is replaced with the department's name. Keep the backticks (`) around the text.
+// Press Enter for a new line. Post the panel again after changing it.
+const PANEL_TEXT = `# {name} Verification
+1. Press **Link Account** to verify in this department.
+2. Come back and press **Verify** to get verified.
+
+-# If you have already linked your Roblox account, you can skip step 1 and press **Verify** directly.`;
+
+const LINK_BUTTON = 'Link Account';
+const VERIFY_BUTTON = 'Verify';
+// =====================================
+
 const choices = Object.entries(departments).map(([value, d]) => ({ name: d.name, value }));
 const userOpt = (o) => o.setName('user').setDescription('Member').setRequired(true);
 const deptOpt = (o) => o.setName('department').setDescription('Department').setRequired(true).addChoices(...choices);
@@ -99,11 +112,11 @@ async function panel(message) {
   }
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setLabel('Link account').setStyle(ButtonStyle.Link).setURL(dept.verifyLink),
-    new ButtonBuilder().setCustomId(`verify:${key}`).setLabel('Verify').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setLabel(LINK_BUTTON).setStyle(ButtonStyle.Link).setURL(dept.verifyLink),
+    new ButtonBuilder().setCustomId(`verify:${key}`).setLabel(VERIFY_BUTTON).setStyle(ButtonStyle.Secondary),
   );
   await message.channel.send(card(
-    `# ${dept.name} Verification\n1. Press **Link account** and connect Roblox through Dock.\n2. Come back and press **Verify** to get verified.`,
+    PANEL_TEXT.replaceAll('{name}', dept.name),
     { banner: dept.banner, bottomBanner: dept.bottomBanner, rows: [row] },
   ));
   await message.delete().catch(() => {});
@@ -118,7 +131,7 @@ async function verifyButton(i) {
   if (dept?.guildId !== i.guildId) return reply('This panel doesn\'t belong to this server.');
   if (!dockKey(key) || !isId(dept.verifiedRoleId)) return reply('Verification isn\'t open yet. Check back soon.');
   if (!(await getRobloxId(key, i.user.id))) {
-    return reply('You aren\'t linked yet. Press **Link account**, then try again.');
+    return reply(`You aren't linked yet. Press **${LINK_BUTTON}**, then try again.`);
   }
   await i.member.roles.add(dept.verifiedRoleId);
   return reply(`You're verified for **${dept.name}**.`);

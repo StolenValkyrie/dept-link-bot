@@ -6,8 +6,8 @@ module.exports = {
   footerImage: '', // shared by all departments
 
   departments: {
-    pd: {
-      name: 'Police Department',
+    wapol: {
+      name: 'Western Australia Police Force',
       banner: '', // Police Department: top banner URL
       bottomBanner: '', // Police Department: banner above the buttons
       guildId: '1582330956646322288',
@@ -19,12 +19,12 @@ module.exports = {
       },
     },
 
-    fd: {
-      name: 'Fire Department',
+    dfes: {
+      name: 'Department of Fire and Emergency Services',
       banner: '', // Fire Department: top banner URL
       bottomBanner: '', // Fire Department: banner above the buttons
       guildId: '1583008273320255551',
-      verifiedRoleId: 'VERIFIED_ROLE_IN_DEPT_SERVER',
+      verifiedRoleId: '1587795313962393631',
       verifyLink: 'https://docksys.xyz',
       ranks: {
         Member: { main: '1566066035159859301', dept: '1584733430250217492' },
